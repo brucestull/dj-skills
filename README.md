@@ -75,3 +75,18 @@ python manage.py load_emotions
 
 Options: `--dry-run` (validate and report only), `--file PATH` (load another
 JSON file with the same shape), `--prune` (delete emotions not in the file).
+
+## Emotions REST API (v0.4.0)
+
+Read-only, login required (same auth as the Skill API). With the app mounted at
+`api/`:
+
+| Method | Path | What |
+| --- | --- | --- |
+| GET | `/api/emotions/` | All emotions (ordered by category, then name) |
+| GET | `/api/emotions/<id>/` | One emotion |
+
+Filters (combine freely): `?category=fear`, `?valence=positive|negative|mixed`,
+`?search=loss` (name, description or triggers). Each item includes `category_display`
+and `valence_display` labels. Emotions are edited in the admin or reloaded with
+`load_emotions`; the API does not allow writes.
