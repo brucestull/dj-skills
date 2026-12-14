@@ -1,0 +1,369 @@
+{
+  "version": 1,
+  "about": "Emotion reference list for dj-skills. Names are the union of four research taxonomies; descriptions and triggers are plain-language summaries written for this project. Valence is the usual feel of the emotion, not a judgement that it is good or bad to have.",
+  "sources": {
+    "cowen_keltner_2017": "Cowen, A. S., & Keltner, D. (2017). Self-report captures 27 distinct categories of emotion bridged by continuous gradients. PNAS, 114(38), E7900-E7909.",
+    "geneva_emotion_wheel": "Scherer, K. R., Shuman, V., Fontaine, J. R. J., & Soriano, C. (2013). The GRID meets the Wheel: Assessing emotional feeling via self-report. (Geneva Emotion Wheel, 20 emotion families.)",
+    "lazarus_1991": "Lazarus, R. S. (1991). Emotion and Adaptation. Oxford University Press. (15 emotions, each with a core relational theme.)",
+    "ekman": "Ekman, P. Universal emotions (anger, contempt, disgust, enjoyment, fear, sadness, surprise); Ekman & Ekman, Atlas of Emotions (2016).",
+    "fredrickson": "Fredrickson, B. L. (2009). Positivity. (Ten positive emotions.)"
+  },
+  "categories": {
+    "enjoyment": "Feeling good: pleasure, satisfaction, ease.",
+    "anger": "Reacting to being blocked, wronged or treated unfairly.",
+    "fear": "Reacting to danger or threat, now or ahead.",
+    "sadness": "Reacting to loss or things not turning out.",
+    "disgust": "Rejecting something as offensive or beneath us.",
+    "surprise": "Reacting to the unexpected.",
+    "self_conscious": "Judging ourselves through other people's eyes.",
+    "social": "Feelings about other people and our bonds with them.",
+    "interest_wonder": "Attention, curiosity and making sense of things.",
+    "desire": "Wanting and looking forward."
+  },
+  "emotions": [
+    {
+      "name": "Joy",
+      "category": "enjoyment",
+      "valence": "positive",
+      "description": "A bright, light feeling of happiness that tends to make us more open and outgoing.",
+      "typical_triggers": "Good news, reaching a goal or making real progress toward one, time with people we love, things going better than expected.",
+      "sources": ["cowen_keltner_2017", "geneva_emotion_wheel", "lazarus_1991", "ekman", "fredrickson"]
+    },
+    {
+      "name": "Amusement",
+      "category": "enjoyment",
+      "valence": "positive",
+      "description": "Finding something funny; often comes with smiling or laughter.",
+      "typical_triggers": "Jokes, playful teasing, absurd or unexpected situations that pose no real threat, shared humor with others.",
+      "sources": ["cowen_keltner_2017", "geneva_emotion_wheel", "fredrickson"]
+    },
+    {
+      "name": "Contentment",
+      "category": "enjoyment",
+      "valence": "positive",
+      "description": "A quiet sense that things are fine as they are and nothing more is needed right now.",
+      "typical_triggers": "Comfortable routines, the end of a full day, a safe and settled home, having enough.",
+      "sources": ["geneva_emotion_wheel"]
+    },
+    {
+      "name": "Satisfaction",
+      "category": "enjoyment",
+      "valence": "positive",
+      "description": "The feeling that a need has been met or a job was done well.",
+      "typical_triggers": "Finishing a task, solving a problem, a good meal, a plan that worked.",
+      "sources": ["cowen_keltner_2017"]
+    },
+    {
+      "name": "Pleasure",
+      "category": "enjoyment",
+      "valence": "positive",
+      "description": "Enjoyment that comes mostly through the senses.",
+      "typical_triggers": "Good food, music, a warm shower, a massage, sunshine, other pleasant physical sensations.",
+      "sources": ["geneva_emotion_wheel"]
+    },
+    {
+      "name": "Relief",
+      "category": "enjoyment",
+      "valence": "positive",
+      "description": "The release of tension when something stressful or feared ends or does not happen.",
+      "typical_triggers": "Good test results, a deadline met, a danger passing, finding something that was lost, a worry that turned out to be wrong.",
+      "sources": ["cowen_keltner_2017", "geneva_emotion_wheel", "lazarus_1991"]
+    },
+    {
+      "name": "Calmness",
+      "category": "enjoyment",
+      "valence": "positive",
+      "description": "A settled, peaceful state with low tension (also called serenity).",
+      "typical_triggers": "Quiet surroundings, nature, slow breathing or meditation, no urgent demands, feeling safe.",
+      "sources": ["cowen_keltner_2017", "fredrickson"]
+    },
+    {
+      "name": "Excitement",
+      "category": "enjoyment",
+      "valence": "positive",
+      "description": "High-energy eagerness, often about something about to happen.",
+      "typical_triggers": "An upcoming trip or event, a new project, a close game, a thrilling ride, a new opportunity.",
+      "sources": ["cowen_keltner_2017"]
+    },
+    {
+      "name": "Aesthetic appreciation",
+      "category": "enjoyment",
+      "valence": "positive",
+      "description": "Being moved by beauty or excellent craft.",
+      "typical_triggers": "Art, music, architecture, elegant design or code, beautiful landscapes.",
+      "sources": ["cowen_keltner_2017"]
+    },
+    {
+      "name": "Inspiration",
+      "category": "enjoyment",
+      "valence": "positive",
+      "description": "Being lifted by an example of what is possible, with a pull to do something similar.",
+      "typical_triggers": "Seeing someone show great skill or goodness, a moving story or talk, a new idea that opens possibilities.",
+      "sources": ["fredrickson"]
+    },
+    {
+      "name": "Anger",
+      "category": "anger",
+      "valence": "negative",
+      "description": "A heated urge to push back against something that is wrong or in the way.",
+      "typical_triggers": "Being insulted or treated unfairly, someone harming us or people we care about, being blocked from a goal, broken promises.",
+      "sources": ["cowen_keltner_2017", "geneva_emotion_wheel", "lazarus_1991", "ekman"]
+    },
+    {
+      "name": "Hate",
+      "category": "anger",
+      "valence": "negative",
+      "description": "Lasting, intense hostility toward a person, group or thing.",
+      "typical_triggers": "Repeated or deep harm, betrayal, seeing someone as an enemy, long-held grievances.",
+      "sources": ["geneva_emotion_wheel"]
+    },
+    {
+      "name": "Fear",
+      "category": "fear",
+      "valence": "negative",
+      "description": "Alarm about a real, present danger, with an urge to escape, freeze or protect.",
+      "typical_triggers": "Physical danger, a near miss on the road, a sudden threat, heights, an aggressive animal or person.",
+      "sources": ["cowen_keltner_2017", "geneva_emotion_wheel", "lazarus_1991", "ekman"]
+    },
+    {
+      "name": "Anxiety",
+      "category": "fear",
+      "valence": "negative",
+      "description": "Uneasy worry about something uncertain that might go wrong in the future.",
+      "typical_triggers": "Waiting for results, interviews or exams, money or health worries, situations where the outcome is unclear.",
+      "sources": ["cowen_keltner_2017", "lazarus_1991"]
+    },
+    {
+      "name": "Horror",
+      "category": "fear",
+      "valence": "negative",
+      "description": "Shock mixed with fear and revulsion at something terrible.",
+      "typical_triggers": "Seeing injury or violence, news of a disaster, cruelty, frightening scenes in films.",
+      "sources": ["cowen_keltner_2017"]
+    },
+    {
+      "name": "Sadness",
+      "category": "sadness",
+      "valence": "negative",
+      "description": "A heavy, low feeling that comes with loss, often with a pull to withdraw or seek comfort.",
+      "typical_triggers": "Losing someone or something important, the end of a relationship, illness, goodbyes, a hope that cannot come true.",
+      "sources": ["cowen_keltner_2017", "geneva_emotion_wheel", "lazarus_1991", "ekman"]
+    },
+    {
+      "name": "Disappointment",
+      "category": "sadness",
+      "valence": "negative",
+      "description": "The let-down when something does not turn out as hoped or expected.",
+      "typical_triggers": "A rejected application, cancelled plans, a result below what we hoped, someone not following through.",
+      "sources": ["geneva_emotion_wheel"]
+    },
+    {
+      "name": "Regret",
+      "category": "sadness",
+      "valence": "negative",
+      "description": "Wishing we had chosen or acted differently.",
+      "typical_triggers": "Looking back on a bad decision, a missed chance, words we cannot take back.",
+      "sources": ["geneva_emotion_wheel"]
+    },
+    {
+      "name": "Nostalgia",
+      "category": "sadness",
+      "valence": "mixed",
+      "description": "A bittersweet longing for the past: warm memories with a sense that they are gone.",
+      "typical_triggers": "Old photos, songs or smells from earlier years, anniversaries, visiting places from childhood.",
+      "sources": ["cowen_keltner_2017"]
+    },
+    {
+      "name": "Disgust",
+      "category": "disgust",
+      "valence": "negative",
+      "description": "Revulsion with an urge to pull away from something seen as dirty, toxic or morally foul.",
+      "typical_triggers": "Spoiled food, bodily fluids, bad smells, contamination, cruel or degrading behavior.",
+      "sources": ["cowen_keltner_2017", "geneva_emotion_wheel", "lazarus_1991", "ekman"]
+    },
+    {
+      "name": "Contempt",
+      "category": "disgust",
+      "valence": "negative",
+      "description": "Looking down on someone as beneath us or unworthy.",
+      "typical_triggers": "Seeing someone as incompetent, dishonest or immoral, arrogance in others, repeated bad behavior.",
+      "sources": ["geneva_emotion_wheel", "ekman"]
+    },
+    {
+      "name": "Surprise",
+      "category": "surprise",
+      "valence": "mixed",
+      "description": "A brief jolt of attention to something unexpected; it quickly turns into another emotion depending on what the surprise was.",
+      "typical_triggers": "Sudden noises or events, unexpected news or gifts, plot twists, things not working the way we assumed.",
+      "sources": ["cowen_keltner_2017", "ekman"]
+    },
+    {
+      "name": "Pride",
+      "category": "self_conscious",
+      "valence": "positive",
+      "description": "Feeling good about ourselves for an achievement or quality we value.",
+      "typical_triggers": "Finishing something hard, praise for our work, mastering a skill, the success of people close to us.",
+      "sources": ["geneva_emotion_wheel", "lazarus_1991", "fredrickson"]
+    },
+    {
+      "name": "Shame",
+      "category": "self_conscious",
+      "valence": "negative",
+      "description": "Feeling that we ourselves are flawed or not good enough, with an urge to hide.",
+      "typical_triggers": "Public failure, being criticised or exposed, falling short of the person we want to be.",
+      "sources": ["geneva_emotion_wheel", "lazarus_1991"]
+    },
+    {
+      "name": "Guilt",
+      "category": "self_conscious",
+      "valence": "negative",
+      "description": "Feeling bad about something we did (or failed to do) that hurt someone or broke our own standards, with an urge to make amends.",
+      "typical_triggers": "Breaking a promise, hurting someone, lying, neglecting a responsibility.",
+      "sources": ["geneva_emotion_wheel", "lazarus_1991"]
+    },
+    {
+      "name": "Awkwardness",
+      "category": "self_conscious",
+      "valence": "negative",
+      "description": "Social discomfort when a moment goes wrong or we are unsure how to act (close to embarrassment).",
+      "typical_triggers": "Social slip-ups, uncomfortable silences, mistaken greetings, being the center of unwanted attention.",
+      "sources": ["cowen_keltner_2017"]
+    },
+    {
+      "name": "Love",
+      "category": "social",
+      "valence": "positive",
+      "description": "Deep warmth, care and attachment toward someone.",
+      "typical_triggers": "Time with family, partners and close friends, acts of care, shared history, being cared for.",
+      "sources": ["geneva_emotion_wheel", "lazarus_1991", "fredrickson"]
+    },
+    {
+      "name": "Adoration",
+      "category": "social",
+      "valence": "positive",
+      "description": "Tender, affectionate delight, often toward someone small, cute or dear.",
+      "typical_triggers": "Babies, puppies and kittens, a loved one doing something sweet.",
+      "sources": ["cowen_keltner_2017"]
+    },
+    {
+      "name": "Romance",
+      "category": "social",
+      "valence": "positive",
+      "description": "Feelings of romantic love and closeness toward a partner or love interest.",
+      "typical_triggers": "Dates, love letters, special moments with a partner, romantic stories or songs.",
+      "sources": ["cowen_keltner_2017"]
+    },
+    {
+      "name": "Compassion",
+      "category": "social",
+      "valence": "positive",
+      "description": "Being moved by someone else's suffering and wanting to help.",
+      "typical_triggers": "Seeing someone in pain, need or trouble; caregiving; hearing about hardship.",
+      "sources": ["geneva_emotion_wheel", "lazarus_1991"]
+    },
+    {
+      "name": "Empathic pain",
+      "category": "social",
+      "valence": "negative",
+      "description": "Feeling hurt because someone else is hurt; sharing their pain.",
+      "typical_triggers": "Watching someone get injured or grieve, a loved one in distress, stories of suffering.",
+      "sources": ["cowen_keltner_2017"]
+    },
+    {
+      "name": "Admiration",
+      "category": "social",
+      "valence": "positive",
+      "description": "Respect and approval for someone's skill, effort or character.",
+      "typical_triggers": "Seeing great talent, courage, generosity or hard work in others.",
+      "sources": ["cowen_keltner_2017", "geneva_emotion_wheel"]
+    },
+    {
+      "name": "Gratitude",
+      "category": "social",
+      "valence": "positive",
+      "description": "Thankfulness toward someone or something for a benefit we received.",
+      "typical_triggers": "Receiving help, a gift or a kindness; noticing what we have; someone going out of their way for us.",
+      "sources": ["fredrickson"]
+    },
+    {
+      "name": "Envy",
+      "category": "social",
+      "valence": "negative",
+      "description": "Wanting what someone else has, often with resentment that they have it.",
+      "typical_triggers": "Comparing ourselves with others' success, possessions, looks or recognition.",
+      "sources": ["lazarus_1991"]
+    },
+    {
+      "name": "Jealousy",
+      "category": "social",
+      "valence": "negative",
+      "description": "Fear of losing someone's affection or attention to a rival, mixed with resentment.",
+      "typical_triggers": "A partner or friend giving attention to someone else, feeling replaced, threats to a valued relationship.",
+      "sources": ["lazarus_1991"]
+    },
+    {
+      "name": "Interest",
+      "category": "interest_wonder",
+      "valence": "positive",
+      "description": "Curiosity that pulls our attention toward something and makes us want to explore it.",
+      "typical_triggers": "New ideas, puzzles, unfamiliar places, learning something, a good question.",
+      "sources": ["cowen_keltner_2017", "geneva_emotion_wheel", "fredrickson"]
+    },
+    {
+      "name": "Awe",
+      "category": "interest_wonder",
+      "valence": "positive",
+      "description": "Wonder at something vast or beyond our understanding that makes us feel small.",
+      "typical_triggers": "Mountains, oceans, the night sky, great feats, profound ideas, births and other life events.",
+      "sources": ["cowen_keltner_2017", "fredrickson"]
+    },
+    {
+      "name": "Entrancement",
+      "category": "interest_wonder",
+      "valence": "positive",
+      "description": "Being completely absorbed or spellbound by something.",
+      "typical_triggers": "Watching fire or waves, captivating music or performances, deep focus on a task.",
+      "sources": ["cowen_keltner_2017"]
+    },
+    {
+      "name": "Confusion",
+      "category": "interest_wonder",
+      "valence": "negative",
+      "description": "Not being able to make sense of something, with a pull to figure it out.",
+      "typical_triggers": "Unclear instructions, conflicting information, complex problems, unexpected results.",
+      "sources": ["cowen_keltner_2017"]
+    },
+    {
+      "name": "Boredom",
+      "category": "interest_wonder",
+      "valence": "negative",
+      "description": "Restless lack of interest when nothing holds our attention.",
+      "typical_triggers": "Repetitive tasks, waiting, long meetings, too little challenge or stimulation.",
+      "sources": ["cowen_keltner_2017"]
+    },
+    {
+      "name": "Craving",
+      "category": "desire",
+      "valence": "mixed",
+      "description": "A strong urge to have or consume something, often food or drink.",
+      "typical_triggers": "Hunger, the sight or smell of food, habits and routines, stress, cues linked to something we enjoy.",
+      "sources": ["cowen_keltner_2017"]
+    },
+    {
+      "name": "Sexual desire",
+      "category": "desire",
+      "valence": "positive",
+      "description": "Physical attraction and wanting toward another person.",
+      "typical_triggers": "Attraction to a partner or someone we find appealing, intimacy, romantic settings.",
+      "sources": ["cowen_keltner_2017"]
+    },
+    {
+      "name": "Hope",
+      "category": "desire",
+      "valence": "positive",
+      "description": "Wanting a better outcome and believing it could still happen, even when things are uncertain.",
+      "typical_triggers": "Hard times with a possible way out, waiting for news, new beginnings, plans for the future.",
+      "sources": ["lazarus_1991", "fredrickson"]
+    }
+  ]
+}

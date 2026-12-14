@@ -47,3 +47,31 @@ class Skill(models.Model):
 ```
 
 Access a user's skills with `user.skills.all()`.
+
+## Emotions (v0.3.0)
+
+An `Emotion` reference model shared by all users (not per-user like `Skill`):
+
+| Field | Meaning |
+| --- | --- |
+| `name` | Unique emotion name, e.g. "Relief" |
+| `category` | Family: enjoyment, anger, fear, sadness, disgust, surprise, self_conscious, social, interest_wonder, desire |
+| `valence` | `positive`, `negative` or `mixed` (how it usually feels, not whether it is "good") |
+| `description` | Plain-language description |
+| `typical_triggers` | When it usually happens: common events and situations |
+| `sources` | Which research taxonomies list it (JSON list) |
+
+The package ships 43 emotions in `dj_skills/data/emotions.json`: the union of
+Cowen & Keltner (2017, 27 categories), the Geneva Emotion Wheel (20 families),
+Lazarus (1991, 15 emotions) plus Ekman's universal emotions and Fredrickson's
+ten positive emotions. Descriptions are written for this project.
+
+Load or refresh them (safe to re-run; matches on `name`):
+
+```
+python manage.py migrate
+python manage.py load_emotions
+```
+
+Options: `--dry-run` (validate and report only), `--file PATH` (load another
+JSON file with the same shape), `--prune` (delete emotions not in the file).
