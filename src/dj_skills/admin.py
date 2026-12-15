@@ -1,6 +1,6 @@
 from django.contrib import admin
 
-from .models import Emotion, Skill
+from .models import CognitiveDistortion, Emotion, Skill
 
 
 @admin.register(Skill)
@@ -15,3 +15,10 @@ class EmotionAdmin(admin.ModelAdmin):
     list_display = ("name", "category", "valence")
     list_filter = ("category", "valence")
     search_fields = ("name", "description", "typical_triggers")
+
+
+@admin.register(CognitiveDistortion)
+class CognitiveDistortionAdmin(admin.ModelAdmin):
+    list_display = ("name", "category", "valence", "tier")
+    list_filter = ("category", "valence", "tier")
+    search_fields = ("name", "also_known_as", "description", "example")

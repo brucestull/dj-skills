@@ -1,6 +1,6 @@
 from rest_framework import serializers
 
-from .models import Emotion, Skill
+from .models import CognitiveDistortion, Emotion, Skill
 
 
 class SkillSerializer(serializers.ModelSerializer):
@@ -25,6 +25,31 @@ class EmotionSerializer(serializers.ModelSerializer):
             "valence_display",
             "description",
             "typical_triggers",
+            "sources",
+        ]
+        read_only_fields = fields
+
+
+class CognitiveDistortionSerializer(serializers.ModelSerializer):
+    category_display = serializers.CharField(source="get_category_display", read_only=True)
+    valence_display = serializers.CharField(source="get_valence_display", read_only=True)
+    tier_display = serializers.CharField(source="get_tier_display", read_only=True)
+
+    class Meta:
+        model = CognitiveDistortion
+        fields = [
+            "id",
+            "name",
+            "also_known_as",
+            "category",
+            "category_display",
+            "valence",
+            "valence_display",
+            "tier",
+            "tier_display",
+            "description",
+            "example",
+            "challenge",
             "sources",
         ]
         read_only_fields = fields

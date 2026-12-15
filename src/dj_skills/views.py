@@ -1,9 +1,9 @@
 from django.db.models import Q
 from rest_framework import permissions, viewsets
 
-from .models import Emotion, Skill
+from .models import CognitiveDistortion, Emotion, Skill
 from .permissions import IsOwner
-from .serializers import EmotionSerializer, SkillSerializer
+from .serializers import CognitiveDistortionSerializer, EmotionSerializer, SkillSerializer
 
 
 class SkillViewSet(viewsets.ModelViewSet):
@@ -44,5 +44,36 @@ class EmotionViewSet(viewsets.ReadOnlyModelViewSet):
                 Q(name__icontains=search)
                 | Q(description__icontains=search)
                 | Q(typical_triggers__icontains=search)
+            )
+        return qs
+
+
+class CognitiveDistortionViewSet(viewsets.ReadOnlyModelViewSet):
+    """Read-only list/detail of the shared CognitiveDistortion reference list.
+
+    Optional query parameters (combine freely):
+      ?category=filtering   one of the CognitiveDistortion.Category values
+      ?valence=negative     negative | positive | mixed
+      ?tier=core            core | extended | popular
+      ?search=should        case-insensitive match in name, other names,
+                            description or example
+    Edits happen in the admin or via ``manage.py load_cognitive_distortions``.
+    """
+
+    serializer_class = CognitiveDistortionSerializer
+    permission_classes = [permissions.IsAuthenticated]
+
+    def get_queryset(self):
+        qs = CognitiveDistortion.objects.all()
+        params = self.request.query_params
+        for field in ("category", "valence", "tier"):
+            if value := params.get(field):
+                qs = qs.filter(**{field: value})
+        if search := params.get("search"):
+            qs = qs.filter(
+                Q(name__icontains=search)
+                | Q(also_known_as__icontains=search)
+                | Q(description__icontains=search)
+                | Q(example__icontains=search)
             )
         return qs
