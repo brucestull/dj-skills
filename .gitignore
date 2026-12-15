@@ -11,3 +11,7 @@ dist/
 
 # Local env
 .env
+
+# Tests (dj-skills is a library: no lock file, so tests run on current releases)
+.coverage
+uv.lock

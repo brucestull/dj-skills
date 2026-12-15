@@ -4,8 +4,8 @@ build-backend = "hatchling.build"
 
 [project]
 name = "dj-skills"
-version = "0.4.0"
-description = "A tiny reusable Django app: per-user Skills."
+version = "0.5.0"
+description = "A small reusable Django app: per-user Skills, plus Emotion and CognitiveDistortion reference lists."
 readme = "README.md"
 requires-python = ">=3.10"
 license = { file = "LICENSE" }
@@ -20,3 +20,14 @@ Homepage = "https://github.com/brucestull/dj-skills"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/dj_skills"]
+
+[dependency-groups]
+dev = ["coverage>=7.6"]
+
+[tool.coverage.run]
+source = ["dj_skills"]
+branch = true
+
+[tool.coverage.report]
+show_missing = true
+fail_under = 100

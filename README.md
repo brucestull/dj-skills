@@ -90,3 +90,55 @@ Filters (combine freely): `?category=fear`, `?valence=positive|negative|mixed`,
 `?search=loss` (name, description or triggers). Each item includes `category_display`
 and `valence_display` labels. Emotions are edited in the admin or reloaded with
 `load_emotions`; the API does not allow writes.
+
+## Cognitive distortions (v0.5.0)
+
+A `CognitiveDistortion` reference model shared by all users. This is educational
+reference data, not a diagnostic tool.
+
+| Field | Meaning |
+| --- | --- |
+| `name` | Unique name, e.g. "Mind reading" |
+| `also_known_as` | Other names for it, separated by commas |
+| `category` | extremes, filtering, assumptions, rules_judgments, responsibility_control |
+| `valence` | Which way the thought bends reality: `negative` (worse than it is), `positive` (better than it is) or `mixed` (either way) |
+| `tier` | How widely it is listed: `core` (at least 3 of the 5 clinical lists), `extended` (1 or 2), `popular` (self-help list only) |
+| `description` | Plain-language description |
+| `example` | What it sounds like as a thought |
+| `challenge` | A question that helps check the thought |
+| `sources` | Which published lists include it (JSON list) |
+
+There is no single official list. The package ships 25 distortions in
+`dj_skills/data/cognitive_distortions.json`: the union of five clinical lists
+(Beck 1963/1979, Burns 1980/1989, Judith Beck 2011, the CD-Quest questionnaire
+2015, Leahy) and the self-help list most websites reuse (McKay, Davis & Fanning
+1981). 14 are core, 6 extended and 5 popular. Descriptions, examples and
+questions are written for this project; categories and valence are project choices.
+No shipped entry is `positive`; that value is there for entries you add.
+
+```
+python manage.py migrate
+python manage.py load_cognitive_distortions
+```
+
+Options are the same as `load_emotions`: `--dry-run`, `--file PATH`, `--prune`.
+
+API (read-only, login required), with the app mounted at `api/`:
+
+| Method | Path | What |
+| --- | --- | --- |
+| GET | `/api/cognitive-distortions/` | All distortions (ordered by category, then name) |
+| GET | `/api/cognitive-distortions/<id>/` | One distortion |
+
+Filters (combine freely): `?category=filtering`, `?valence=negative|positive|mixed`,
+`?tier=core|extended|popular`, `?search=should` (name, other names, description or
+example). Each item includes `category_display`, `valence_display` and `tier_display`.
+
+## Tests
+
+```
+uv run coverage run -m django test --settings=tests.settings
+uv run coverage report
+```
+
+The report fails if line or branch coverage drops below 100%.
