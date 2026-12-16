@@ -7,6 +7,8 @@
 Safe to run repeatedly: rows are matched by ``name`` and updated in place,
 so it never creates duplicates. Distortions that are in the database but not
 in the file are left alone unless ``--prune`` is given.
+
+Run ``load_emotions`` first: each distortion links to emotions by name.
 """
 
 import json
@@ -15,8 +17,9 @@ from pathlib import Path
 from django.core.exceptions import ValidationError
 from django.core.management.base import BaseCommand, CommandError
 from django.db import transaction
+from django.db.models import ProtectedError
 
-from dj_skills.models import CognitiveDistortion
+from dj_skills.models import CognitiveDistortion, Emotion
 
 DEFAULT_FILE = Path(__file__).resolve().parents[2] / "data" / "cognitive_distortions.json"
 FIELDS = (
@@ -56,21 +59,33 @@ class Command(BaseCommand):
 
         created = updated = unchanged = pruned = 0
         with transaction.atomic():
-            for name, values in rows.items():
+            for name, (values, emotions) in rows.items():
                 obj = CognitiveDistortion.objects.filter(name=name).first()
                 if obj is None:
-                    CognitiveDistortion.objects.create(name=name, **values)
+                    obj = CognitiveDistortion.objects.create(name=name, **values)
+                    obj.related_emotions.set(emotions)
                     created += 1
-                elif any(getattr(obj, f) != v for f, v in values.items()):
+                elif any(getattr(obj, f) != v for f, v in values.items()) or (
+                    set(obj.related_emotions.all()) != set(emotions)
+                ):
                     for f, v in values.items():
                         setattr(obj, f, v)
                     obj.save()
+                    obj.related_emotions.set(emotions)
                     updated += 1
                 else:
                     unchanged += 1
 
             if options["prune"]:
-                pruned, _ = CognitiveDistortion.objects.exclude(name__in=rows).delete()
+                extra = CognitiveDistortion.objects.exclude(name__in=rows)
+                pruned = extra.count()
+                try:
+                    extra.delete()
+                except ProtectedError:
+                    raise CommandError(
+                        "Cannot prune: some of these distortions are used in check-ins. "
+                        "Nothing was changed."
+                    )
 
             if options["dry_run"]:
                 transaction.set_rollback(True)
@@ -99,7 +114,8 @@ class Command(BaseCommand):
         return rows
 
     def _validate(self, rows):
-        """Check every row against the model; return {name: field values}."""
+        """Check every row; return {name: (field values, related emotions)}."""
+        known = {e.name: e for e in Emotion.objects.all()}
         valid = {}
         errors = []
         for i, row in enumerate(rows, start=1):
@@ -113,7 +129,12 @@ class Command(BaseCommand):
             values = {
                 f: row.get(f, CognitiveDistortion._meta.get_field(f).get_default()) for f in FIELDS
             }
-            valid[name] = values
+            names = row.get("related_emotions", [])
+            if unknown := [n for n in names if n not in known]:
+                errors.append(
+                    f"{name}: unknown emotions: {', '.join(unknown)} (run load_emotions first)"
+                )
+            valid[name] = values, [known[n] for n in names if n in known]
             try:
                 # Choices, required fields and max lengths, as the model defines them.
                 CognitiveDistortion(name=name, **values).clean_fields()

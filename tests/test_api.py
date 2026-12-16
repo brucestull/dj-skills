@@ -64,14 +64,15 @@ class ReferenceApiMixin:
     """Shared checks for the read-only reference lists, run on the shipped data."""
 
     model = None
-    command = ""
+    commands = ()
     basename = ""
     display_fields = ()
     filter_cases = ()
 
     @classmethod
     def setUpTestData(cls):
-        call_command(cls.command, stdout=StringIO())
+        for command in cls.commands:
+            call_command(command, stdout=StringIO())
         cls.user = get_user_model().objects.create_user("tiny")
         cls.list_url = reverse(f"dj_skills:{cls.basename}-list")
 
@@ -120,7 +121,7 @@ class ReferenceApiMixin:
 
 class EmotionApiTests(ReferenceApiMixin, APITestCase):
     model = Emotion
-    command = "load_emotions"
+    commands = ["load_emotions"]
     basename = "emotion"
     display_fields = ("category", "valence")
     filter_cases = [
@@ -134,7 +135,7 @@ class EmotionApiTests(ReferenceApiMixin, APITestCase):
 
 class CognitiveDistortionApiTests(ReferenceApiMixin, APITestCase):
     model = CognitiveDistortion
-    command = "load_cognitive_distortions"
+    commands = ["load_emotions", "load_cognitive_distortions"]
     basename = "cognitive-distortion"
     display_fields = ("category", "valence", "tier")
     filter_cases = [
@@ -167,3 +168,8 @@ class CognitiveDistortionApiTests(ReferenceApiMixin, APITestCase):
 
     def test_url(self):
         self.assertEqual(self.list_url, "/api/cognitive-distortions/")
+
+    def test_related_emotions_are_names(self):
+        self.client.force_authenticate(self.user)
+        row = self.client.get(self.list_url, {"search": "awfulizing"}).json()[0]
+        self.assertEqual(row["related_emotions"], ["Anxiety", "Fear"])

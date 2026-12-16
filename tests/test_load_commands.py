@@ -3,11 +3,12 @@ import tempfile
 from io import StringIO
 from pathlib import Path
 
+from django.contrib.auth import get_user_model
 from django.core.management import CommandError, call_command
 from django.test import SimpleTestCase, TestCase
 
 from dj_skills.management.commands import load_cognitive_distortions, load_emotions
-from dj_skills.models import CognitiveDistortion, Emotion
+from dj_skills.models import CheckIn, CognitiveDistortion, Emotion
 
 
 class LoadCommandMixin:
@@ -72,6 +73,14 @@ class LoadCommandMixin:
         self.assertIn("1 pruned", output)
         self.assertEqual(self.model.objects.get().name, "Extra")
 
+    def test_prune_never_removes_rows_used_in_check_ins(self):
+        self.load([self.row])
+        self.use_in_check_in(self.model.objects.get())
+        with self.assertRaisesMessage(CommandError, "Nothing was changed"):
+            self.load([{**self.row, "name": "Other"}], prune=True)
+        self.assertEqual(self.model.objects.get().name, self.row["name"])
+        self.assertEqual(CheckIn.objects.count(), 1)
+
     def test_missing_file(self):
         with self.assertRaisesMessage(CommandError, "File not found"):
             self.load(file=str(self.path))
@@ -102,6 +111,9 @@ class LoadEmotionsTests(LoadCommandMixin, TestCase):
     shipped_count = 43
     row = {"name": "Joy", "category": "enjoyment", "valence": "positive"}
 
+    def use_in_check_in(self, emotion):
+        CheckIn.objects.create(user=get_user_model().objects.create_user("tiny"), emotion=emotion)
+
 
 class LoadCognitiveDistortionsTests(LoadCommandMixin, TestCase):
     command = "load_cognitive_distortions"
@@ -114,6 +126,31 @@ class LoadCognitiveDistortionsTests(LoadCommandMixin, TestCase):
         "tier": "core",
         "description": "Assuming you know what others think.",
     }
+
+    @classmethod
+    def setUpTestData(cls):
+        call_command("load_emotions", stdout=StringIO())
+
+    def use_in_check_in(self, distortion):
+        CheckIn.objects.create(
+            user=get_user_model().objects.create_user("tiny"),
+            emotion=Emotion.objects.first(),
+            distortion=distortion,
+        )
+
+    def related(self):
+        return [e.name for e in CognitiveDistortion.objects.get().related_emotions.all()]
+
+    def test_related_emotions_are_linked_and_updated(self):
+        self.load([{**self.row, "related_emotions": ["Shame", "Anxiety"]}])
+        self.assertEqual(self.related(), ["Anxiety", "Shame"])
+        self.assertIn("1 updated", self.load([{**self.row, "related_emotions": ["Anger"]}]))
+        self.assertEqual(self.related(), ["Anger"])
+
+    def test_unknown_related_emotion_is_rejected(self):
+        self.assertRejected(
+            [{**self.row, "related_emotions": ["Anger", "Zest"]}], "Zest", "load_emotions first"
+        )
 
     def test_file_without_rows_is_rejected(self):
         for data in ({}, [], {"distortions": []}, {"distortions": "text"}, '"text"'):
@@ -144,11 +181,22 @@ class ShippedDataTests(SimpleTestCase):
         data = json.loads(path.read_text(encoding="utf-8"))
         self.assertEqual(set(data["categories"]), set(CognitiveDistortion.Category.values))
         self.assertEqual(set(data["tiers"]), set(CognitiveDistortion.Tier.values))
+        emotion_file = json.loads(load_emotions.DEFAULT_FILE.read_text(encoding="utf-8"))
+        emotions = {row["name"] for row in emotion_file["emotions"]}
         clinical = set(data["sources"]) - {"mckay"}
         for row in data["distortions"]:
             with self.subTest(name=row["name"]):
-                self.assertEqual(set(row), {"name", *load_cognitive_distortions.FIELDS})
-                for field in ("description", "example", "challenge", "sources"):
+                self.assertEqual(
+                    set(row), {"name", "related_emotions", *load_cognitive_distortions.FIELDS}
+                )
+                self.assertLessEqual(set(row["related_emotions"]), emotions)
+                for field in (
+                    "description",
+                    "example",
+                    "challenge",
+                    "related_emotions",
+                    "sources",
+                ):
                     self.assertTrue(row[field])
                 self.assertLessEqual(set(row["sources"]), set(data["sources"]))
                 # The tier must follow from the sources.

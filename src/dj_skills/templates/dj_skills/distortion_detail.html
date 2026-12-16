@@ -1,0 +1,27 @@
+{% extends "dj_skills/base.html" %}
+{% block title %}{{ distortion }}{% endblock %}
+{% block content %}
+  <div class="row"><a class="btn" href="{% url 'skills:distortions' %}">Back to list</a></div>
+  <div>
+    <h1>{{ distortion }}</h1>
+    <p class="sub">{{ distortion.get_category_display }} &middot; {{ distortion.get_tier_display }} &middot; {{ distortion.get_valence_display }}</p>
+    {% if distortion.also_known_as %}<p class="sub">Also called: {{ distortion.also_known_as }}</p>{% endif %}
+  </div>
+  <div class="split">
+    <div class="stack wide">
+      <section class="card"><h2>What it is</h2><p class="lead">{{ distortion.description }}</p></section>
+      {% if distortion.example %}<section class="card"><h2>What it sounds like</h2><p class="lead quote">&ldquo;{{ distortion.example }}&rdquo;</p></section>{% endif %}
+      <section class="card">
+        {% if distortion.challenge %}<h2>Question to ask yourself</h2><p class="question">{{ distortion.challenge }}</p>{% endif %}
+        <div class="row"><a class="btn primary" href="{% url 'skills:check-in' %}?distortion={{ distortion.pk }}">I noticed this today</a></div>
+      </section>
+    </div>
+    <div class="stack narrow">
+      {% with related=distortion.related_emotions.all %}{% if related %}
+        <section class="card"><h2>Often comes with</h2><div class="row">{% for item in related %}<a class="btn" href="{% url 'skills:emotion' item.pk %}">{{ item }}</a>{% endfor %}</div></section>
+      {% endif %}{% endwith %}
+      {% if family %}<section class="card"><h2>Same family</h2><div class="row">{% for item in family %}<a class="btn" href="{% url 'skills:distortion' item.pk %}">{{ item }}</a>{% endfor %}</div></section>{% endif %}
+      {% if sources %}<section class="card"><h2>Listed by</h2><p class="sub">{{ sources|join:", " }}</p></section>{% endif %}
+    </div>
+  </div>
+{% endblock %}

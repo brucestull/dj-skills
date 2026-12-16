@@ -1,0 +1,64 @@
+{% extends "dj_skills/base.html" %}
+{% block title %}History{% endblock %}
+{% block content %}
+  <div>
+    <h1>History</h1>
+    <p class="sub">Counts only. It shows what you logged and does not score or judge it.</p>
+  </div>
+  {% include "dj_skills/_saved.html" %}
+  <nav class="row" aria-label="Period">
+    {% for value, label in ranges %}
+      <a class="btn{% if value == chosen %} primary{% endif %}" href="?range={{ value }}"{% if value == chosen %} aria-current="true"{% endif %}>{{ label }}</a>
+    {% endfor %}
+    {% if day %}<span class="btn primary" aria-current="true">{{ day|date:"M j, Y" }}</span>{% endif %}
+  </nav>
+  <div class="grid two">
+    <section class="card">
+      <div class="month">
+        <a class="btn" href="?range={{ chosen|default:'30' }}&amp;month={{ previous_month|date:'Y-m' }}" aria-label="Previous month">&larr;</a>
+        <h2>{{ month|date:"F Y" }}</h2>
+        <a class="btn" href="?range={{ chosen|default:'30' }}&amp;month={{ next_month|date:'Y-m' }}" aria-label="Next month">&rarr;</a>
+      </div>
+      <p class="sub">Filled days have a check-in. Tap one to open it.</p>
+      <table class="cal">
+        <thead><tr><th scope="col" abbr="Sunday">S</th><th scope="col" abbr="Monday">M</th><th scope="col" abbr="Tuesday">T</th><th scope="col" abbr="Wednesday">W</th><th scope="col" abbr="Thursday">T</th><th scope="col" abbr="Friday">F</th><th scope="col" abbr="Saturday">S</th></tr></thead>
+        <tbody>
+          {% for week in weeks %}
+            <tr>
+              {% for cell in week %}
+                <td>{% if cell.in_month %}{% if cell.count %}<a class="cell filled{% if cell.is_today %} now{% endif %}" href="?day={{ cell.date|date:'Y-m-d' }}" aria-label="{{ cell.date|date:'F j' }}: {{ cell.count }} check-in{{ cell.count|pluralize }}">{{ cell.date.day }}</a>{% else %}<span class="cell{% if cell.is_today %} now{% endif %}">{{ cell.date.day }}</span>{% endif %}{% endif %}</td>
+              {% endfor %}
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </section>
+    <div class="stack">
+      <section class="card">
+        <h2>Emotions you logged most</h2>
+        {% include "dj_skills/_bars.html" with rows=emotions %}
+      </section>
+      <section class="card">
+        <h2>Thinking traps you noticed</h2>
+        {% include "dj_skills/_bars.html" with rows=distortions %}
+      </section>
+    </div>
+  </div>
+  <section class="card">
+    <h2>Your entries</h2>
+    {% for entry in entries %}
+      <a class="item entry" href="{% url 'skills:check-in-edit' entry.pk %}">
+        <b>{{ entry.local_date|date:"M j" }}, {{ entry.local_time|time:"g:i A" }}</b>
+        <span>{{ entry.emotion }}{% if entry.strength %}, {{ entry.get_strength_display|lower }}{% endif %}{% if entry.distortion %} &middot; {{ entry.distortion }}{% endif %}{% if entry.note %}<br><span class="sub">{{ entry.note|truncatechars:140 }}</span>{% endif %}</span>
+      </a>
+    {% empty %}
+      <p class="sub">No check-ins in this period.</p>
+    {% endfor %}
+    <div class="row">
+      {% if entries.has_previous %}<a class="btn" href="?{{ page_query }}&amp;page={{ entries.previous_page_number }}">Newer</a>{% endif %}
+      {% if entries.has_next %}<a class="btn" href="?{{ page_query }}&amp;page={{ entries.next_page_number }}">Older</a>{% endif %}
+      <a class="btn" href="{% url 'skills:check-in' %}">Check in</a>
+      {% if has_any %}<a class="btn" href="{% url 'skills:download' %}">Download my data</a>{% endif %}
+    </div>
+  </section>
+{% endblock %}

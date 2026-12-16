@@ -1,8 +1,9 @@
+from django.contrib import admin
 from django.contrib.auth import get_user_model
 from django.test import TestCase
 from django.urls import reverse
 
-from dj_skills.models import CognitiveDistortion, Emotion, Skill
+from dj_skills.models import CheckIn, CognitiveDistortion, DailyPick, Emotion, Skill
 
 
 class AdminTests(TestCase):
@@ -39,6 +40,28 @@ class AdminTests(TestCase):
                 self.assertEqual(self.client.get(reverse(f"{base}_add")).status_code, 200)
                 response = self.client.get(reverse(f"{base}_change", args=[obj.pk]))
                 self.assertContains(response, obj.name)
+
+    def test_daily_pick_can_be_changed(self):
+        pick = DailyPick.objects.create(date="2026-12-16")
+        url = reverse("admin:dj_skills_dailypick_change", args=[pick.pk])
+        response = self.client.post(url, {"date": "2026-12-16", "emotion": self.rows[1].pk})
+        self.assertEqual(response.status_code, 302)
+        listing = self.client.get(reverse("admin:dj_skills_dailypick_changelist"))
+        self.assertContains(listing, "Findable emotion")
+
+    def test_check_ins_stay_private(self):
+        self.assertFalse(admin.site.is_registered(CheckIn))
+        owner = get_user_model().objects.create_user("owner")
+        CheckIn.objects.create(user=owner, emotion=self.rows[1], note="secret words")
+        # Deleting the emotion or the user lists what is attached, without the content.
+        for url in (
+            reverse("admin:dj_skills_emotion_delete", args=[self.rows[1].pk]),
+            reverse("admin:auth_user_delete", args=[owner.pk]),
+        ):
+            with self.subTest(url=url):
+                response = self.client.get(url)
+                self.assertContains(response, "Check-in")
+                self.assertNotContains(response, "secret words")
 
     def test_distortion_filters(self):
         url = reverse("admin:dj_skills_cognitivedistortion_changelist")

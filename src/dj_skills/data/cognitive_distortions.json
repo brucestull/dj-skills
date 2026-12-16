@@ -1,6 +1,6 @@
 {
-  "version": 1,
-  "about": "Cognitive distortion reference list for dj-skills. There is no single official list, so this is the union of five clinical lists and one widely reused self-help list. Descriptions, examples and questions are plain-language text written for this project. Categories and valence are project choices. Educational reference only, not a diagnostic tool.",
+  "version": 2,
+  "about": "Cognitive distortion reference list for dj-skills. There is no single official list, so this is the union of five clinical lists and one widely reused self-help list. Descriptions, examples and questions are plain-language text written for this project. Categories, valence and related emotions are project choices. Educational reference only, not a diagnostic tool.",
   "sources": {
     "beck": "Beck, A. T. (1963). Thinking and depression: I. Idiosyncratic content and cognitive distortions. Archives of General Psychiatry, 9, 324-333; extended in Beck, Rush, Shaw & Emery (1979), Cognitive Therapy of Depression. (7 distortions.)",
     "burns": "Burns, D. D. (1980). Feeling Good: The New Mood Therapy; and The Feeling Good Handbook (1989). (10 distortions; mind reading and fortune telling are listed under jumping to conclusions, blame beside personalization.)",
@@ -31,6 +31,11 @@
       "description": "Seeing things in only two categories, such as perfect or worthless, with nothing in between.",
       "example": "I missed one workout, so the whole week is ruined.",
       "challenge": "Where would this fall on a scale from 0 to 100?",
+      "related_emotions": [
+        "Disappointment",
+        "Shame",
+        "Anger"
+      ],
       "sources": [
         "beck",
         "burns",
@@ -49,6 +54,10 @@
       "description": "Treating one event as proof of a pattern that never ends. Words like always, never, everyone and nobody are common signs.",
       "example": "That interview went badly. I never do well in interviews.",
       "challenge": "What are some times when this was not true?",
+      "related_emotions": [
+        "Sadness",
+        "Disappointment"
+      ],
       "sources": [
         "beck",
         "burns",
@@ -67,6 +76,10 @@
       "description": "Blowing up the importance of some things, often mistakes, and shrinking others, often strengths.",
       "example": "My typo in that email was huge. Finishing the project early was nothing.",
       "challenge": "Would I give this the same weight if it happened to a friend?",
+      "related_emotions": [
+        "Anxiety",
+        "Shame"
+      ],
       "sources": [
         "beck",
         "burns",
@@ -83,6 +96,11 @@
       "description": "Putting one fixed, all-covering label on yourself or someone else instead of describing what happened.",
       "example": "I forgot her birthday. I'm a terrible person.",
       "challenge": "What exactly happened, described without the label?",
+      "related_emotions": [
+        "Shame",
+        "Anger",
+        "Contempt"
+      ],
       "sources": [
         "beck",
         "burns",
@@ -101,6 +119,10 @@
       "description": "Picking out one negative detail and dwelling on it until it colors the whole picture.",
       "example": "Ten people liked my talk, but one person looked bored, so it was a failure.",
       "challenge": "What else happened that I am leaving out?",
+      "related_emotions": [
+        "Sadness",
+        "Disappointment"
+      ],
       "sources": [
         "beck",
         "burns",
@@ -119,6 +141,10 @@
       "description": "Noticing good things but rejecting them, as if they do not count.",
       "example": "They only said I did well to be polite.",
       "challenge": "If this good thing did count, what would it tell me?",
+      "related_emotions": [
+        "Sadness",
+        "Shame"
+      ],
       "sources": [
         "burns",
         "judith_beck",
@@ -135,6 +161,10 @@
       "description": "Seeing only the negative parts of a situation, so the rest is not noticed at all.",
       "example": "Nothing about this job is any good.",
       "challenge": "What would someone else in the room have noticed?",
+      "related_emotions": [
+        "Sadness",
+        "Anger"
+      ],
       "sources": [
         "judith_beck"
       ]
@@ -148,6 +178,10 @@
       "description": "Rejecting any evidence or argument against a negative thought, so it can never be proved wrong.",
       "example": "You say you care about me, but you don't know what I'm really like.",
       "challenge": "What evidence would change my mind? If the answer is none, what does that tell me?",
+      "related_emotions": [
+        "Sadness",
+        "Shame"
+      ],
       "sources": [
         "leahy"
       ]
@@ -161,6 +195,10 @@
       "description": "Reaching a negative conclusion with little or no evidence. Mind reading and fortune telling are its two best-known forms.",
       "example": "My manager wants to talk tomorrow. I must be in trouble.",
       "challenge": "What do I know for a fact, and what am I guessing?",
+      "related_emotions": [
+        "Anxiety",
+        "Anger"
+      ],
       "sources": [
         "beck",
         "burns",
@@ -176,6 +214,11 @@
       "description": "Assuming you know what other people think, usually that it is bad, without asking or checking.",
       "example": "She didn't say hello. She must be angry with me.",
       "challenge": "What other reasons could explain this, and could I ask?",
+      "related_emotions": [
+        "Anxiety",
+        "Shame",
+        "Awkwardness"
+      ],
       "sources": [
         "burns",
         "judith_beck",
@@ -193,6 +236,10 @@
       "description": "Predicting that things will turn out badly and treating the prediction as a fact.",
       "example": "There's no point applying. I won't get it.",
       "challenge": "How often have predictions like this one come true?",
+      "related_emotions": [
+        "Anxiety",
+        "Sadness"
+      ],
       "sources": [
         "burns",
         "cd_quest",
@@ -208,6 +255,10 @@
       "description": "Expecting the worst outcome, or believing that what happens will be too awful to cope with.",
       "example": "If I make a mistake, I'll lose my job and never find another one.",
       "challenge": "What is most likely to happen, and how would I cope if it went badly?",
+      "related_emotions": [
+        "Anxiety",
+        "Fear"
+      ],
       "sources": [
         "judith_beck",
         "cd_quest",
@@ -224,6 +275,10 @@
       "description": "Asking one \"what if\" question after another about things that could go wrong, and never being satisfied with any answer.",
       "example": "What if I get sick on the trip? What if nobody can help me?",
       "challenge": "Is this a problem I can act on today? If so, what is one step?",
+      "related_emotions": [
+        "Anxiety",
+        "Fear"
+      ],
       "sources": [
         "cd_quest",
         "leahy"
@@ -238,6 +293,11 @@
       "description": "Taking a feeling as proof that something is true.",
       "example": "I feel guilty, so I must have done something wrong.",
       "challenge": "If I felt calm right now, would the facts look the same?",
+      "related_emotions": [
+        "Anxiety",
+        "Guilt",
+        "Shame"
+      ],
       "sources": [
         "burns",
         "judith_beck",
@@ -255,6 +315,11 @@
       "description": "Holding yourself or others to rigid rules about how things should, must or ought to be, and feeling guilty or angry when the rules are broken.",
       "example": "I should be able to handle this without any help.",
       "challenge": "What happens if I change \"should\" to \"I would like to\"?",
+      "related_emotions": [
+        "Guilt",
+        "Anger",
+        "Disappointment"
+      ],
       "sources": [
         "burns",
         "judith_beck",
@@ -272,6 +337,10 @@
       "description": "Constantly rating yourself, other people and events as good or bad, better or worse, instead of simply noticing or describing them.",
       "example": "I tried pottery and I was bad at it.",
       "challenge": "Can I describe this without grading it?",
+      "related_emotions": [
+        "Shame",
+        "Contempt"
+      ],
       "sources": [
         "leahy"
       ]
@@ -285,6 +354,11 @@
       "description": "Measuring yourself against unrealistic standards, for example only against people who are doing better.",
       "example": "Everyone my age is further ahead than I am.",
       "challenge": "Am I comparing my whole life with the best part of someone else's?",
+      "related_emotions": [
+        "Envy",
+        "Shame",
+        "Sadness"
+      ],
       "sources": [
         "cd_quest",
         "leahy"
@@ -299,6 +373,11 @@
       "description": "Treating being wrong as unthinkable, so winning the argument matters more than the facts or the other person's feelings.",
       "example": "I don't care how long this takes. I'm going to prove I'm right.",
       "challenge": "Would I rather be right or understand what they mean?",
+      "related_emotions": [
+        "Anger",
+        "Contempt",
+        "Pride"
+      ],
       "sources": [
         "mckay"
       ]
@@ -312,6 +391,10 @@
       "description": "Judging events by a personal rule of what is fair, and feeling resentful when others do not share that rule.",
       "example": "I helped him move, so it isn't fair that he won't help me.",
       "challenge": "Did the other person agree to this rule, or do they even know about it?",
+      "related_emotions": [
+        "Anger",
+        "Envy"
+      ],
       "sources": [
         "mckay"
       ]
@@ -325,6 +408,10 @@
       "description": "Expecting that sacrifice and hard work must be repaid, and feeling bitter when the reward does not come.",
       "example": "After everything I gave up, good things should be happening by now.",
       "challenge": "Would I still choose to do this if nobody ever noticed?",
+      "related_emotions": [
+        "Disappointment",
+        "Anger"
+      ],
       "sources": [
         "mckay"
       ]
@@ -338,6 +425,10 @@
       "description": "Believing you caused something, or that it is about you, when other causes were at work.",
       "example": "My friend is in a bad mood. It must be something I did.",
       "challenge": "What else played a part, and how much of this was really up to me?",
+      "related_emotions": [
+        "Guilt",
+        "Shame"
+      ],
       "sources": [
         "beck",
         "burns",
@@ -356,6 +447,10 @@
       "description": "Holding one person, often someone else, fully responsible for a problem and overlooking your own part or the circumstances.",
       "example": "The only reason I'm unhappy is my family.",
       "challenge": "What part of this, however small, can I influence?",
+      "related_emotions": [
+        "Anger",
+        "Hate"
+      ],
       "sources": [
         "burns",
         "cd_quest",
@@ -372,6 +467,11 @@
       "description": "Dwelling on what you could have done better in the past instead of what you can do better now.",
       "example": "I would have a better job if I had tried harder back then.",
       "challenge": "Knowing only what I knew then, was it a reasonable choice? What can I do now?",
+      "related_emotions": [
+        "Regret",
+        "Guilt",
+        "Sadness"
+      ],
       "sources": [
         "leahy"
       ]
@@ -385,6 +485,10 @@
       "description": "Believing either that you have no control over what happens to you, or that you are responsible for everyone and everything around you.",
       "example": "If I don't keep everyone happy, it will all fall apart.",
       "challenge": "Which parts are mine to control, which are shared, and which are not mine?",
+      "related_emotions": [
+        "Anxiety",
+        "Guilt"
+      ],
       "sources": [
         "mckay"
       ]
@@ -398,6 +502,10 @@
       "description": "Believing that other people must change, and will if pushed enough, before you can be happy.",
       "example": "I would be happy if she would just stop being so messy.",
       "challenge": "What could I do about this if the other person never changed?",
+      "related_emotions": [
+        "Anger",
+        "Disappointment"
+      ],
       "sources": [
         "mckay"
       ]

@@ -1,0 +1,4 @@
+<form method="post" action="{% url 'skills:quick-check-in' %}">
+  {% csrf_token %}
+  <button class="btn{% if primary %} primary{% endif %}" type="submit" name="emotion" value="{{ emotion.pk }}">{{ label }}</button>
+</form>

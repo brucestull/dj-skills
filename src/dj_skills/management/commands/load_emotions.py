@@ -14,6 +14,7 @@ from pathlib import Path
 
 from django.core.management.base import BaseCommand, CommandError
 from django.db import transaction
+from django.db.models import ProtectedError
 
 from dj_skills.models import Emotion
 
@@ -72,7 +73,15 @@ class Command(BaseCommand):
             pruned = 0
             if options["prune"]:
                 names = [r["name"] for r in rows]
-                pruned, _ = Emotion.objects.exclude(name__in=names).delete()
+                extra = Emotion.objects.exclude(name__in=names)
+                pruned = extra.count()
+                try:
+                    extra.delete()
+                except ProtectedError:
+                    raise CommandError(
+                        "Cannot prune: some of these emotions are used in check-ins. "
+                        "Nothing was changed."
+                    )
 
             if options["dry_run"]:
                 transaction.set_rollback(True)

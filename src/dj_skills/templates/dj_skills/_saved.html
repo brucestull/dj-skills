@@ -1,0 +1,13 @@
+{% if saved %}
+  <div class="card saved" role="status">
+    <p><b>Saved: {{ saved.emotion }}</b></p>
+    <div class="row">
+      <a class="btn" href="{% url 'skills:check-in-edit' saved.pk %}">Add details</a>
+      <form method="post" action="{% url 'skills:check-in-delete' saved.pk %}">
+        {% csrf_token %}
+        <input type="hidden" name="next" value="{{ section }}">
+        <button class="btn" type="submit">Undo</button>
+      </form>
+    </div>
+  </div>
+{% endif %}
