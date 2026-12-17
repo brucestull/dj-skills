@@ -1,0 +1,74 @@
+{% extends "dj_skills/base.html" %}
+{% block title %}Today{% endblock %}
+{% block content %}
+  <div>
+    <h1>Today</h1>
+    <p class="sub">{{ date|date:"l, F j" }}</p>
+  </div>
+  {% include "dj_skills/_saved.html" %}
+  <div class="split">
+    <section class="card wide" aria-label="Emotion of the day">
+      {% if emotion %}
+        <div class="row"><span class="chip">{% if is_another %}Another emotion{% else %}Emotion of the day{% endif %}</span></div>
+        <h2 class="big">{{ emotion }}</h2>
+        <div class="row"><span class="chip">{{ emotion.get_category_display }}</span><span class="chip">{{ emotion.get_valence_display }}</span></div>
+        <p class="lead">{{ emotion.description }}</p>
+        {% if emotion.typical_triggers %}<p class="sub"><b>When it usually happens:</b> {{ emotion.typical_triggers }}</p>{% endif %}
+        <div class="row">
+          {% include "dj_skills/_quick.html" with label="I felt this today" primary=True %}
+          <a class="btn" href="?another=1">Show me another</a>
+          <a class="btn" href="{% url 'skills:emotion' emotion.pk %}">Read more</a>
+          {% if is_another %}<a class="btn" href="{% url 'skills:today' %}">Back to today's</a>{% endif %}
+        </div>
+      {% else %}
+        <h2>No emotions yet</h2>
+        <p>Load the list once with <code>python manage.py load_emotions</code>.</p>
+      {% endif %}
+    </section>
+    <section class="card narrow">
+      <h2>How are you right now?</h2>
+      <p class="sub">One tap saves it. Add more only if you want to.</p>
+      <div class="taps">
+        {% for emotion in quick_emotions %}{% include "dj_skills/_quick.html" with label=emotion.name primary=False %}{% endfor %}
+      </div>
+      <a class="btn" href="{% url 'skills:check-in' %}">All {{ emotion_count }} emotions</a>
+    </section>
+  </div>
+  <div class="grid">
+    {% if distortion %}
+      <section class="card">
+        <div class="row"><span class="chip">Thinking trap to notice</span></div>
+        <h2>{{ distortion }}</h2>
+        <p>{{ distortion.description }}</p>
+        {% if distortion.example %}<p class="quote">&ldquo;{{ distortion.example }}&rdquo;</p>{% endif %}
+        {% if distortion.challenge %}<p><b>Ask yourself:</b> {{ distortion.challenge }}</p>{% endif %}
+        <div class="row"><a class="btn" href="{% url 'skills:distortion' distortion.pk %}">Open</a></div>
+      </section>
+    {% endif %}
+    <section class="card">
+      <h2>Last 7 days</h2>
+      <div class="week">
+        {% for day in week %}
+          {% if day.latest %}
+            <a class="day filled" href="{% url 'skills:history' %}?day={{ day.date|date:'Y-m-d' }}"><span>{{ day.date|date:"D" }}</span><b>{{ day.latest.emotion }}</b>{% if day.more > 0 %}<span>+{{ day.more }} more</span>{% endif %}</a>
+          {% else %}
+            <div class="day"><span>{{ day.date|date:"D" }}</span><b aria-label="No check-in">&ndash;</b></div>
+          {% endif %}
+        {% endfor %}
+      </div>
+      <div class="row"><a class="btn" href="{% url 'skills:history' %}">See history</a></div>
+    </section>
+    <section class="card">
+      <h2>My skills</h2>
+      {% for skill in skills %}
+        <a class="item" href="{% url 'skills:skill-edit' skill.pk %}">{{ skill }}</a>
+      {% empty %}
+        <p class="sub">Nothing here yet.</p>
+      {% endfor %}
+      <div class="row">
+        <a class="btn" href="{% url 'skills:skill-add' %}">Add a skill</a>
+        {% if skill_count %}<a class="btn" href="{% url 'skills:my-skills' %}">See all {{ skill_count }}</a>{% endif %}
+      </div>
+    </section>
+  </div>
+{% endblock %}

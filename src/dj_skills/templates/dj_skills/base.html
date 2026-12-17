@@ -1,0 +1,35 @@
+{% load static %}<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Today{% endblock %} | Skills</title>
+  <link rel="stylesheet" href="{% static 'dj_skills/skills.css' %}">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to the page content</a>
+  <header class="top">
+    <div class="top-inner">
+      <a class="brand" href="{% url 'skills:today' %}">Skills</a>
+      <nav class="nav" aria-label="Main">
+        <a href="{% url 'skills:today' %}"{% if section == "today" %} aria-current="page"{% endif %}>Today</a>
+        <a href="{% url 'skills:check-in' %}"{% if section == "check-in" %} aria-current="page"{% endif %}>Check in</a>
+        <a href="{% url 'skills:emotions' %}"{% if section == "emotions" %} aria-current="page"{% endif %}>Emotions</a>
+        <a href="{% url 'skills:distortions' %}"{% if section == "distortions" %} aria-current="page"{% endif %}>Distortions</a>
+        <a href="{% url 'skills:history' %}"{% if section == "history" %} aria-current="page"{% endif %}>History</a>
+        <a href="{% url 'skills:my-skills' %}"{% if section == "my-skills" %} aria-current="page"{% endif %}>My skills</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    {% block content %}{% endblock %}
+  </main>
+  <footer class="foot">For learning and self-reflection. Not a diagnosis or medical advice.</footer>
+  <nav class="tabs" aria-label="Main, small screens">
+    <a href="{% url 'skills:today' %}"{% if section == "today" %} aria-current="page"{% endif %}>Today</a>
+    <a href="{% url 'skills:check-in' %}"{% if section == "check-in" %} aria-current="page"{% endif %}>Check in</a>
+    <a href="{% url 'skills:emotions' %}"{% if section == "emotions" or section == "distortions" %} aria-current="page"{% endif %}>Explore</a>
+    <a href="{% url 'skills:history' %}"{% if section == "history" %} aria-current="page"{% endif %}>History</a>
+  </nav>
+</body>
+</html>

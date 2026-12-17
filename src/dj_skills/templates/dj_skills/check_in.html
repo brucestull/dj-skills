@@ -1,0 +1,60 @@
+{% extends "dj_skills/base.html" %}
+{% block title %}{% if entry.pk %}Change check-in{% else %}Check in{% endif %}{% endblock %}
+{% block content %}
+  <div>
+    <h1>{% if entry.pk %}Change check-in{% else %}Check in{% endif %}</h1>
+    <p class="sub">{% if entry.pk %}{{ entry.local_date|date:"l, F j" }}, {{ entry.local_time|time:"g:i A" }}{% else %}Only step 1 is needed. Everything else can be skipped.{% endif %}</p>
+  </div>
+  {% if form.errors %}
+    <div class="card error" role="alert">
+      {% for field, errors in form.errors.items %}{% for error in errors %}<p>{{ error }}</p>{% endfor %}{% endfor %}
+    </div>
+  {% endif %}
+  <form class="stack" method="post" novalidate>
+    {% csrf_token %}
+    <fieldset class="card">
+      <legend><span class="num">1</span> What do you feel?</legend>
+      <div class="row">{% include "dj_skills/_choices.html" with name="emotion" options=quick_emotions %}</div>
+      <details{% if more_emotions_open %} open{% endif %}>
+        <summary class="btn">All {{ emotion_count }} emotions</summary>
+        {% for group, options in more_emotions.items %}
+          <div class="group"><b>{{ group }}</b><div class="row">{% include "dj_skills/_choices.html" with name="emotion" %}</div></div>
+        {% endfor %}
+      </details>
+    </fieldset>
+    <fieldset class="card">
+      <legend><span class="num">2</span> How strong? <span class="sub">Optional</span></legend>
+      <div class="row">{% include "dj_skills/_choices.html" with name="strength" options=strengths %}</div>
+    </fieldset>
+    <fieldset class="card">
+      <legend><span class="num">3</span> Notice a thinking trap? <span class="sub">Optional</span></legend>
+      <div class="row">
+        <label class="choice"><input type="radio" name="distortion" value=""{% if no_distortion %} checked{% endif %}><span class="btn">None or not sure</span></label>
+        {% include "dj_skills/_choices.html" with name="distortion" options=quick_distortions %}
+      </div>
+      <details{% if more_distortions_open %} open{% endif %}>
+        <summary class="btn">All {{ distortion_count }} thinking traps</summary>
+        {% for group, options in more_distortions.items %}
+          <div class="group"><b>{{ group }}</b><div class="row">{% include "dj_skills/_choices.html" with name="distortion" %}</div></div>
+        {% endfor %}
+      </details>
+    </fieldset>
+    <div class="card">
+      <label class="legend" for="{{ form.note.id_for_label }}"><span class="num">4</span> Add a note? <span class="sub">Optional. You can dictate it.</span></label>
+      <textarea id="{{ form.note.id_for_label }}" name="note" rows="3" maxlength="2000">{{ form.note.value|default_if_none:"" }}</textarea>
+    </div>
+    <div class="row">
+      <button class="btn primary" type="submit">Save</button>
+      <a class="btn" href="{% if entry.pk %}{% url 'skills:history' %}{% else %}{% url 'skills:today' %}{% endif %}">Cancel</a>
+    </div>
+  </form>
+  {% if entry.pk %}
+    <details>
+      <summary class="btn">Delete this check-in</summary>
+      <form class="group" method="post" action="{% url 'skills:check-in-delete' entry.pk %}">
+        {% csrf_token %}
+        <button class="btn danger" type="submit">Yes, delete it</button>
+      </form>
+    </details>
+  {% endif %}
+{% endblock %}

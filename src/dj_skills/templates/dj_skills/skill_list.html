@@ -1,0 +1,13 @@
+{% extends "dj_skills/base.html" %}
+{% block title %}My skills{% endblock %}
+{% block content %}
+  <div><h1>My skills</h1><p class="sub">Your own list. Tap one to change it.</p></div>
+  <div class="row"><a class="btn primary" href="{% url 'skills:skill-add' %}">Add a skill</a></div>
+  <div class="grid">
+    {% for skill in skills %}
+      <a class="card link" href="{% url 'skills:skill-edit' skill.pk %}"><b class="name">{{ skill }}</b>{% if skill.description %}<span>{{ skill.description|truncatechars:200 }}</span>{% endif %}</a>
+    {% empty %}
+      <p class="sub">Nothing here yet.</p>
+    {% endfor %}
+  </div>
+{% endblock %}

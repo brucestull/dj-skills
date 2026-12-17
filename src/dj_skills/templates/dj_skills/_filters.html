@@ -1,0 +1,16 @@
+<nav class="switch" aria-label="Lists">
+  <a class="btn{% if section == "emotions" %} primary{% endif %}" href="{% url 'skills:emotions' %}">Emotions</a>
+  <a class="btn{% if section == "distortions" %} primary{% endif %}" href="{% url 'skills:distortions' %}">Thinking traps</a>
+</nav>
+<div class="card">
+  {% for group in groups %}
+    <nav aria-label="{{ group.label }}">
+      <b>{{ group.label }}</b>
+      <div class="row tight">
+        {% for option in group.options %}
+          <a class="btn{% if option.active %} primary{% endif %}" href="{{ option.url }}"{% if option.active %} aria-current="true"{% endif %}>{{ option.label }}{% if option.count %} {{ option.count }}{% endif %}</a>
+        {% endfor %}
+      </div>
+    </nav>
+  {% endfor %}
+</div>

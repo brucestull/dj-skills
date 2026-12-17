@@ -1,5 +1,8 @@
 from django.conf import settings
 from django.db import models
+from django.utils import timezone
+
+from .conf import local_datetime
 
 
 class Skill(models.Model):
@@ -127,9 +130,87 @@ class CognitiveDistortion(models.Model):
         blank=True,
         help_text="Published lists that include this distortion.",
     )
+    related_emotions = models.ManyToManyField(
+        Emotion,
+        blank=True,
+        related_name="related_distortions",
+        verbose_name="often comes with",
+        help_text="Emotions that commonly go with this distortion.",
+    )
 
     class Meta:
         ordering = ["category", "name"]
 
     def __str__(self):
         return self.name
+
+
+class CheckIn(models.Model):
+    """One private "how I feel" entry. Only its owner sees it in the app.
+
+    Deliberately not registered in the admin, and ``__str__`` shows no content,
+    because the admin prints it when a delete is blocked or cascades.
+    """
+
+    class Strength(models.TextChoices):
+        LIGHT = "light", "Light"
+        MEDIUM = "medium", "Medium"
+        STRONG = "strong", "Strong"
+
+    user = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name="check_ins",
+    )
+    # PROTECT: pruning the reference lists must never delete someone's entries.
+    emotion = models.ForeignKey(Emotion, on_delete=models.PROTECT, related_name="check_ins")
+    strength = models.CharField(max_length=10, choices=Strength.choices, blank=True)
+    distortion = models.ForeignKey(
+        CognitiveDistortion,
+        on_delete=models.PROTECT,
+        related_name="check_ins",
+        null=True,
+        blank=True,
+        verbose_name="thinking trap",
+    )
+    note = models.TextField(blank=True, max_length=2000)
+    created_at = models.DateTimeField(default=timezone.now, editable=False)
+
+    class Meta:
+        ordering = ["-created_at", "-id"]
+        indexes = [models.Index(fields=["user", "-created_at"], name="dj_skills_checkin_user")]
+
+    def __str__(self):
+        return f"Check-in {self.pk}"
+
+    @property
+    def local_date(self):
+        return local_datetime(self.created_at).date()
+
+    @property
+    def local_time(self):
+        return local_datetime(self.created_at).time()
+
+
+class DailyPick(models.Model):
+    """The emotion of the day and the thinking trap to notice, one row per date.
+
+    Filled in by ``dj_skills.daily.todays_pick``. The round numbers record which
+    pass through the list a pick belongs to, so nothing repeats within a round.
+    """
+
+    date = models.DateField(unique=True)
+    emotion = models.ForeignKey(
+        Emotion, on_delete=models.SET_NULL, null=True, blank=True, related_name="+"
+    )
+    emotion_round = models.PositiveIntegerField(default=0, editable=False)
+    distortion = models.ForeignKey(
+        CognitiveDistortion, on_delete=models.SET_NULL, null=True, blank=True, related_name="+"
+    )
+    distortion_round = models.PositiveIntegerField(default=0, editable=False)
+
+    class Meta:
+        ordering = ["-date"]
+
+    def __str__(self):
+        return f"Daily pick for {self.date}"

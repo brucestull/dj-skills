@@ -1,0 +1,26 @@
+{% extends "dj_skills/base.html" %}
+{% block title %}{% if skill.pk %}Change skill{% else %}Add a skill{% endif %}{% endblock %}
+{% block content %}
+  <h1>{% if skill.pk %}Change skill{% else %}Add a skill{% endif %}</h1>
+  <form class="card" method="post">
+    {% csrf_token %}
+    {{ form.non_field_errors }}
+    {% for field in form %}
+      <div class="field">
+        <label for="{{ field.id_for_label }}"><b>{{ field.label }}</b>{% if not field.field.required %} <span class="sub">Optional</span>{% endif %}</label>
+        {{ field }}
+        {% for error in field.errors %}<p class="problem" role="alert">{{ error }}</p>{% endfor %}
+      </div>
+    {% endfor %}
+    <div class="row"><button class="btn primary" type="submit">Save</button><a class="btn" href="{% url 'skills:my-skills' %}">Cancel</a></div>
+  </form>
+  {% if skill.pk %}
+    <details>
+      <summary class="btn">Delete this skill</summary>
+      <form class="group" method="post" action="{% url 'skills:skill-delete' skill.pk %}">
+        {% csrf_token %}
+        <button class="btn danger" type="submit">Yes, delete it</button>
+      </form>
+    </details>
+  {% endif %}
+{% endblock %}

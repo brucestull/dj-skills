@@ -34,6 +34,7 @@ class CognitiveDistortionSerializer(serializers.ModelSerializer):
     category_display = serializers.CharField(source="get_category_display", read_only=True)
     valence_display = serializers.CharField(source="get_valence_display", read_only=True)
     tier_display = serializers.CharField(source="get_tier_display", read_only=True)
+    related_emotions = serializers.SlugRelatedField(slug_field="name", many=True, read_only=True)
 
     class Meta:
         model = CognitiveDistortion
@@ -50,6 +51,7 @@ class CognitiveDistortionSerializer(serializers.ModelSerializer):
             "description",
             "example",
             "challenge",
+            "related_emotions",
             "sources",
         ]
         read_only_fields = fields

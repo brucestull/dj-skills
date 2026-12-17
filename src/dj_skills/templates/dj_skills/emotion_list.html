@@ -1,0 +1,20 @@
+{% extends "dj_skills/base.html" %}
+{% block title %}Emotions{% endblock %}
+{% block content %}
+  <div>
+    <h1>Emotions</h1>
+    <p class="sub">Tap a filter to narrow the list.</p>
+  </div>
+  {% include "dj_skills/_filters.html" %}
+  <p class="sub" role="status">Showing {{ items|length }} of {{ total }}</p>
+  <div class="grid">
+    {% for item in items %}
+      <a class="card link" href="{% url 'skills:emotion' item.pk %}"><b class="name">{{ item }}</b><span class="sub small">{{ item.get_category_display }} &middot; {{ item.get_valence_display }}</span><span>{{ item.description }}</span></a>
+    {% endfor %}
+  </div>
+  {% if items %}
+    <div class="row"><a class="btn" href="{% url 'skills:random-emotion' %}{% if query %}?{{ query }}{% endif %}">Pick one for me</a></div>
+  {% else %}
+    <p>Nothing matches these filters.</p>
+  {% endif %}
+{% endblock %}

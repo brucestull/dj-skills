@@ -64,7 +64,7 @@ class CognitiveDistortionViewSet(viewsets.ReadOnlyModelViewSet):
     permission_classes = [permissions.IsAuthenticated]
 
     def get_queryset(self):
-        qs = CognitiveDistortion.objects.all()
+        qs = CognitiveDistortion.objects.prefetch_related("related_emotions")
         params = self.request.query_params
         for field in ("category", "valence", "tier"):
             if value := params.get(field):
